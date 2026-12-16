@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stay · Atlas astronômico</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="#atlas"><img src="logo.svg" alt="">Stay</a>
+<nav><a href="#atlas">Sistema Solar</a><a href="#stars">Constelações</a><a href="#images">Galeria NASA</a><a href="#weather">Céu local</a></nav>
+<time></time></header>
+<main>
+<section id="atlas">
+<div class="stage">
+<canvas width="1400" height="900" id="planet" aria-label="Ilustração artística"></canvas>
+<article aria-live="polite">
+<small id="number"></small><h1></h1><p id="intro"></p>
+<button id="more">Explorar planeta　 ↗</button>
+</article>
+<div class="arrows"><button id="prev" aria-label="Planeta anterior">←</button> <button id="next" aria-label="Próximo planeta">→</button></div>
+</div>
+<div id="rail" aria-label="Planetas"></div>
+</section>
+<section hidden id="stars"><small>01　 /　 STELLARIUM</small><h2>Constelações</h2>
+<div class="split"><div><input id="filter" aria-label="Filtrar constelações" placeholder="Nome em latim ou sigla"><div id="list"></div><div id="status"></div></div>
+<div id="detail"></div></div></section>
+<section hidden id="images"><small>02　 /　 NASA IMAGE AND VIDEO LIBRARY</small><h2>Arquivo de imagens</h2>
+<form id="search"><input required maxlength="90" aria-label="Buscar no acervo" value="Saturn"><button>Buscar　↗</button></form>
+<p>Use termos em inglês, como Orion, Cassini ou Moon.</p><div id="gallery" aria-live="polite"></div></section>
+<section hidden id="weather"><small>03　 /　 OPEN-METEO</small><h2>Céu local</h2>
+<form id="city"><input required maxlength="90" aria-label="Cidade" value="São Paulo"><button>Localizar</button></form>
+<div id="places"></div><div id="forecast" aria-live="polite"></div></section>
+</main>
+<footer>Stay　 /　 Atlas astronômico <a href="https://stellarium-web.org/" target="_blank" rel="noopener">Abrir Stellarium Web ↗</a></footer>
+<dialog><button id="close" aria-label="Fechar">×</button><div id="body"></div></dialog>
+<script src="names.js"></script><script src="render.js"></script><script src="app.js"></script>
+</html>
