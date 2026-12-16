@@ -46,3 +46,20 @@ with sync_playwright() as lib:
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),a
  assert not errors, errors
  print('OK')
+ # Fixtures isolam a interface de limites de requisições e indisponibilidades.
+ p.route('https://images-api.nasa.gov/**',lambda r:r.fulfill(json={
+  'collection':{'items':[{'data':[{'title':'Teste Cassini','nasa_id':'test'}],
+  'links':[{'rel':'preview','href':'https://example.org/test.jpg'}]}]}}))
+ p.click('#search button')
+ p.click('#gallery button:has-text("Teste Cassini")')
+ assert 'Teste Cassini' in p.inner_text('dialog')
+ p.click('#close')
+ p.route('https://geocoding-api.open-meteo.com/**',lambda r:r.fulfill(json={
+  'results':[{'name':'Natal','latitude':-5.79,'longitude':-35.21}]}))
+ p.route('https://api.open-meteo.com/**',lambda r:r.fulfill(json={
+  'timezone':'America/Fortaleza','hourly':{'time':['2026-12-16T12:00','2026-12-16T22:00'],
+  'cloud_cover':[90,14],'is_day':[1,0]}}))
+ p.click('a[href="#weather"]')
+ p.wait_for_selector('#forecast .row')
+ assert '14%' in p.inner_text('#forecast') and '90%' not in p.inner_text('#forecast')
+ assert not errors, errors

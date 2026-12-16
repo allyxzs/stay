@@ -14,7 +14,7 @@ function render(canvas,id){
   const grain=Math.random()-.5
   if(id===5 && ring>1.18 && ring<2.31 && (r>1||y>0)){
    const gap=ring>1.93 && ring<2.01
-   light=(.82+.08*sin(55*ring)+.12*sin(391*ring)+.07*sin(800*ring)+grain*.15)
+   light=(.82+.08*sin(55*ring)+.095*sin(82*ring)+.045*sin(129*ring)+grain*.15)
    if(x>0 && y<0 && x*x+44*y*y<2.8) light*=.25
    alpha=gap?.1:ring<1.45?.27:ring>2.01?.67:.95
    rgb=[219,193,163]
